@@ -5,14 +5,10 @@
   --cyan: #71e4e9;
 }
 .progress {position:absolute;inset:auto 0 -1px;height:2px;transform-origin:left;background:var(--blue)}
-.bar {gap:3.5%}
-nav {gap:clamp(17px,2.5vw,44px)}
 .primary .icon {width:15px;height:16px}
 .primary:hover .icon {transform:translateX(2px)}
 .intro {animation:rise .64s ease-out both}
 @keyframes rise {from {opacity:0;transform:translateY(12px)}}
-.hero {grid-template-columns:53% 47%}
-.intro,.institutes {padding-left:9%;padding-right:6%}
 .visual {background:#eff3fa}
 .paper {pointer-events:none}
 .visual figcaption {background:none;bottom:22px}
@@ -167,19 +163,11 @@ nav {gap:clamp(17px,2.5vw,44px)}
   .steps button {font-size:1.25rem;padding:8px 0 4px}
 }
 @media (max-width:1120px) {
-  .hero {grid-template-columns:51% 49%}
-  .intro,.institutes {padding-left:7%;padding-right:5%}
-  .bar {gap:3%}
-  nav {gap:18px}
   .sequence {grid-template-columns:41% 1fr;gap:4%}
   .story-terminal {font-size:.85rem}
   .screen {padding:16px;min-height:135px}
 }
 @media (max-width:960px) {
-  .hero {grid-template-columns:48% 52%}
-  .intro,.institutes {padding-left:6%;padding-right:4%}
-  nav {gap:12px}
-  nav a {font-size:.84rem}
   .sequence {padding:50px 0;display:flex;flex-direction:column;align-items:stretch;gap:20px}
   .steps {position:relative}
   .steps h2 {margin-bottom:22px}
@@ -194,8 +182,6 @@ nav {gap:clamp(17px,2.5vw,44px)}
   .scene {width:100%;max-width:540px;margin:auto}
 }
 @media (max-width:760px) {
-  .intro,.institutes {padding-left:0;padding-right:0}
-  .bar {gap:16px}
   .chrome {height:28px;font-size:.68rem}
   .workspace {top:28px}
   .lights {width:7px;height:7px;box-shadow:13px 0 #febc38,26px 0 #37c850}

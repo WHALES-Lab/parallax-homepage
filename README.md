@@ -55,5 +55,5 @@ and the Iconify Logos collection (Figma, Visual Studio Code and GitHub).
 These marks identify the tools in the illustrated scenario; the research
 system integrates with Zotero and Gephi.
 
-Inter and Inter Tight are distributed under the SIL Open Font License.
+Inter, Inter Tight, and Outfit are distributed under the SIL Open Font License.
 The inline icons come from Lucide. Their notices are included in `assets/`.
