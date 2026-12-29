@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 88 150 150">
+  <title>Parallax</title>
+  <g fill="#354ead">
+    <path d="M178 153.5a66 66 0 1 0-22.2 59.6l-17.1-6.3a51 51 0 1 1 22.4-59.3Z"/>
+    <circle cx="165" cy="173.3" r="4.45"/>
+    <circle cx="156.3" cy="194.7" r="4.45"/>
+    <path fill="none" stroke="#354ead" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M97.4 194.1v-52.5h16.1c20 0 20 32 0 32H98"/>
+  </g>
+</svg>

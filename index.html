@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallax | CHI 2027</title>
+  <meta name="description" content="A CHI 2027 research project on how AI agents can follow work across conversations, Zotero, and Gephi. Explore a paper–patent network and a reading example.">
+  <meta name="citation_title" content="Parallax: Addressing Grounding Asymmetry in Human-Agent Collaboration Across Conversation and Applications">
+  <meta name="citation_author" content="Haoze Guo">
+  <meta name="citation_author" content="Haotian Li">
+  <meta name="citation_author" content="Chengran Xu">
+  <meta name="citation_author" content="Yifang Wang">
+  <meta name="citation_conference_title" content="CHI 2027">
+  <meta name="citation_doi" content="10.1145/3856830.3875688">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.33706">
+  <link rel="icon" type="image/svg+xml" href="assets/parallax-icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="assets/harvard.js"></script>
+  <script defer src="terminal.js"></script>
+  <script defer src="network.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to overview</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home"><img src="assets/parallax.svg" width="165" height="33" alt="Parallax"></a>
+      <nav aria-label="Sections" id="sections">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#loop">Grounding Loop</a>
+        <a href="#demo">Demo</a>
+        <a href="#study">Study</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a href="https://arxiv.org/abs/2612.33706" class="pill preprint">arXiv <svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <button class="menu" aria-label="Navigation" aria-expanded="false" aria-controls="sections"><svg class="icon open" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="icon close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="title">
+      <div class="hero">
+        <div class="intro">
+          <h1 id="title">Parallax</h1>
+          <p class="subtitle">Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications</p>
+          <p class="venue">CHI 2027 <span>·</span> Pittsburgh, PA</p>
+          <div class="actions">
+            <a href="#demo" class="pill primary"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg> Explore the demo</a>
+            <a href="https://arxiv.org/pdf/2612.33706" class="pill">Read the paper <svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+        <figure class="visual">
+          <canvas class="paper" aria-hidden="true"></canvas>
+          <div class="plot" id="cover">
+            <canvas aria-label="A subset of Harvard’s science and technology network. Select a node to open it in the demo."></canvas>
+            <canvas class="ink" aria-hidden="true"></canvas>
+            <a class="node-label" href="#demo" id="selected-title">CRISPR and Genetic Engineering</a>
+          </div>
+          <a class="shell preview" href="#demo" aria-label="Open this node in the CLI demo">
+            <div class="chrome"><span class="lights" aria-hidden="true"></span>Parallax CLI</div>
+            <div class="mini-session" aria-hidden="true">
+              <div><span class="prompt">collab&gt;</span> <span id="typed">/gephi-analyze Count neighbors</span><i class="cursor"></i></div>
+              <div id="summary"></div>
+            </div>
+          </a>
+          <figcaption>
+            <button id="motion" class="round" aria-label="Pause network animation" title="Pause network animation"><svg class="icon pause" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg class="icon start" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
+            Harvard paper–patent network
+          </figcaption>
+        </figure>
+        <div class="institutes" aria-label="Affiliations">
+          <span>Florida State<br>University</span>
+          <span>Microsoft<br>Research Asia</span>
+          <span>University of<br>Wisconsin–Madison</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="unit" id="overview">
+      <h2>Overview</h2>
+      <div class="prose">
+        <p>You highlight a paragraph in Zotero, then go back to the chat and ask, “How does this fit into my review?” You know what <em>this</em> refers to. An agent that only sees the conversation doesn’t.</p>
+        <p>We call this gap <em>grounding asymmetry</em>. Parallax brings work in other applications back into the conversation. A highlight can supply the passage behind a question. A selection in Gephi can specify exactly which nodes to compare.</p>
+        <div class="byline">
+          <span>Haoze Guo<sup>1</sup></span><span>Haotian Li<sup>2</sup></span><span>Chengran Xu<sup>3</sup></span><span>Yifang Wang<sup>1</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup> Florida State University</span><span><sup>2</sup> Microsoft Research Asia</span><span><sup>3</sup> University of Wisconsin–Madison</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop" data-step="0" aria-labelledby="loop-heading">
+      <div class="sequence">
+        <div class="steps">
+          <h2 id="loop-heading">The Grounding Loop</h2>
+          <ol>
+            <li><button aria-current="step" aria-controls="scene"><span>01</span>Route</button>
+              <p>Start in the CLI. The agent opens the Harvard network in Gephi, where you can explore it visually.</p></li>
+            <li><button aria-controls="scene"><span>02</span>Work</button>
+              <p>Click a node in Gephi. Here, you select the research topic “CRISPR and Genetic Engineering.”</p></li>
+            <li><button aria-controls="scene"><span>03</span>Read Back</button>
+              <p>Parallax brings the selection and its graph context back into the conversation.</p></li>
+            <li><button aria-controls="scene"><span>04</span>Ground</button>
+              <p>Ask about “this node.” The agent uses your selection to count its neighbors, without asking for a name or ID.</p></li>
+          </ol>
+          <a class="text-link" href="https://arxiv.org/pdf/2612.33706#page=6">Read the framework <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+        <div class="scene" id="scene" aria-label="Illustrated example with the Harvard network">
+          <div class="app-window">
+            <div class="chrome"><span class="lights" aria-hidden="true"></span>Gephi / Harvard</div>
+            <div class="workspace">
+              <canvas aria-hidden="true"></canvas>
+              <canvas class="neighborhood" aria-hidden="true"></canvas>
+              <div class="target" aria-hidden="true"><span>CRISPR and Genetic Engineering</span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></svg></div>
+            </div>
+          </div>
+          <div class="shell story-terminal">
+            <div class="chrome"><span class="lights" aria-hidden="true"></span>Parallax CLI</div>
+            <div class="screen">
+              <div><p><span class="prompt">collab&gt;</span> Open Harvard in Gephi</p>
+                <span>4,397 nodes · 23,883 edges</span><br><span class="prompt">collab&gt;</span> <i class="cursor"></i></div>
+              <div hidden><p><span class="prompt">collab&gt;</span> Open Harvard in Gephi</p>
+                <span>4,397 nodes · 23,883 edges</span></div>
+              <div hidden><p><span class="prompt">collab&gt;</span> /gephi-context</p>
+                <span>Harvard / Selected node</span><br>CRISPR and Genetic Engineering</div>
+              <div hidden><p><span class="prompt">collab&gt;</span> How many neighbors does <em>this node</em> have?</p>
+                <b id="story-total"></b> distinct neighbors<br><span id="story-counts"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="unit" id="demo">
+      <h2>Demo</h2>
+      <p class="prose">The same question can refer to a different node in Gephi or a different passage in Zotero. This browser demo uses the Harvard network and excerpts from our paper, without a live model or connection to either app.</p>
+      <div class="wide">
+        <div role="tablist" aria-label="Examples">
+          <button id="network-tab" aria-controls="network" role="tab" aria-selected="true">Network analysis</button>
+          <button id="literature-tab" aria-controls="literature" role="tab" aria-selected="false" tabindex="-1">Literature synthesis</button>
+        </div>
+        <div role="tabpanel" aria-labelledby="network-tab" id="network">
+          <div class="example">
+            <div class="plot" id="example-graph">
+              <canvas aria-label="Select a node to see its connections. The arrow buttons cycle through example topics."></canvas>
+              <canvas class="ink" aria-hidden="true"></canvas>
+            </div>
+            <div class="answer">
+              <h3>What’s connected to the node I just clicked?</h3>
+              <div aria-live="polite" aria-atomic="true">
+                <h4 id="node-name"></h4>
+                <p id="node-details"></p>
+                <p id="node-total"></p>
+                <ul class="breakdown">
+                  <li><span>Research topics</span><b id="topic-count"></b></li>
+                  <li><span>Patent classification groups</span><b id="group-count"></b></li>
+                </ul>
+              </div>
+              <div class="chooser"><button class="round prev" aria-label="Previous example node" title="Previous example node"><svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button class="round next" aria-label="Next example node" title="Next example node"><svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>Explore another node</div>
+            </div>
+          </div>
+          <p class="note">The view shows a subset of the Harvard network. Counts include all distinct neighbors in the full graph of 4,397 nodes, excluding self-links. Colors distinguish communities in this visualization.</p>
+        </div>
+        <div role="tabpanel" aria-labelledby="literature-tab" id="literature" hidden>
+          <div class="example">
+            <div class="passages">
+              <p class="paper-title">Parallax <span>Guo et al. (2027)</span></p>
+              <button aria-pressed="true"><span>§7.1.2 · Usability</span><mark>Both conditions used the same underlying model, but in the Baseline, participants had to pass the relevant Gephi selections to their own coding agent manually.</mark></button>
+              <button aria-pressed="false"><span>§7.3.1 · Literature Synthesis</span><mark>The overall mean increased from 4.39/7 under the Baseline to 6.00/7 with Parallax, and all eight rated Parallax higher overall.</mark></button>
+              <button aria-pressed="false"><span>§7.3.2 · Network Analysis</span><mark>In one session, P11 brushed a cluster in Gephi, and Parallax automatically identified the brushed nodes and passed them to the Agent, which could then generate a bar chart of additional selection statistics (e.g., node counts per semantic group).</mark></button>
+            </div>
+            <div class="answer">
+              <h3>How could I use this passage in my review?</h3>
+              <div aria-live="polite" aria-atomic="true">
+                <h4 id="use"></h4>
+                <p id="draft"></p>
+                <a id="source" class="text-link" href="https://arxiv.org/abs/2612.33706"></a>
+              </div>
+              <div class="chooser"><button class="round prev" aria-label="Previous passage" title="Previous passage"><svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button class="round next" aria-label="Next passage" title="Next passage"><svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>Change the highlight</div>
+            </div>
+          </div>
+          <p class="note">These excerpts come from the Parallax paper. The suggested uses are examples of synthesis, not quotations from participants.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="unit" id="study">
+      <h2>Study</h2>
+      <div class="prose">
+        <p>Twelve researchers tried Parallax and a conversational baseline. We kept the model and research tools the same. In the baseline, researchers had to tell the agent what they had done outside the conversation.</p>
+        <p>Six of eight researchers working with papers and all four working with networks gave Parallax a higher usability score.</p>
+        <div class="charts">
+          <figure>
+            <figcaption>Literature synthesis <span>n = 8</span></figcaption>
+            <div class="row"><span>Baseline</span><div><i style="width:59.38%"></i><b>59.38</b></div></div>
+            <div class="row"><span>Parallax</span><div><i style="width:74.38%"></i><b>74.38</b></div></div>
+          </figure>
+          <figure>
+            <figcaption>Network analysis <span>n = 4</span></figcaption>
+            <div class="row"><span>Baseline</span><div><i style="width:47.5%"></i><b>47.50</b></div></div>
+            <div class="row"><span>Parallax</span><div><i style="width:86.88%"></i><b>86.88</b></div></div>
+          </figure>
+        </div>
+        <p class="note">Mean System Usability Scale scores (0–100). The two groups worked on different tasks, so we report their results separately.</p>
+        <p>One researcher described a trade-off: marking passages for the agent took extra time while reading, but those same marks made it easier to check the draft later.</p>
+        <a class="text-link" href="https://arxiv.org/pdf/2612.33706#page=11">Read the full results <svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </section>
+
+    <section class="unit" id="citation">
+      <h2>Citation</h2>
+      <div class="prose">
+        <div class="bib-header"><span>BibTeX</span><div><a href="parallax.bib" download="parallax.bib" class="download" aria-label="Download BibTeX" title="Download BibTeX"><svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a><button id="copy"><svg class="icon copy" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon checked" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span aria-live="polite">Copy</span></button></div></div>
+        <pre id="bib">@inproceedings{guo2027parallax,
+  author    = {Guo, Haoze and Li, Haotian and Xu, Chengran and Wang, Yifang},
+  title     = {Parallax: Addressing Grounding Asymmetry in Human--Agent
+               Collaboration Across Conversation and Applications},
+  booktitle = {Proceedings of the 2027 CHI Conference on Human Factors
+               in Computing Systems},
+  series    = {CHI '27},
+  year      = {2027},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3856830.3875688}
+}</pre>
+      </div>
+    </section>
+  </main>
+  <template id="console">
+    <div class="shell console">
+      <div class="chrome"><span class="lights" aria-hidden="true"></span>Parallax CLI</div>
+      <div class="transcript">
+        <div class="command-line"><span class="prompt">collab&gt;</span> <span></span></div>
+        <div class="reply" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <div class="commands"></div>
+      <form>
+        <label><span class="prompt">collab&gt;</span> <input aria-label="Demo command" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="/help" maxlength="240"></label>
+        <button type="submit" title="Run command" aria-label="Run command"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg></button>
+      </form>
+    </div>
+  </template>
+  <footer>
+    <div class="institution-logos" role="group" aria-label="Author affiliations">
+      <a href="https://www.fsu.edu/"><img src="assets/fsu.svg" alt="Florida State University" width="228" height="51"></a>
+      <a href="https://www.wisc.edu/"><img src="assets/uw-madison.svg" alt="University of Wisconsin–Madison" width="182" height="61"></a>
+      <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/"><img src="assets/microsoft.png" alt="Microsoft Research Asia" width="150" height="32"></a>
+    </div>
+    <div class="footer-links">
+      <a href="#home" class="brand"><img src="assets/parallax.svg" width="165" height="33" alt="Parallax"></a><span>CHI 2027</span><a href="https://arxiv.org/abs/2612.33706">arXiv <svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

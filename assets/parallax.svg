@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 80 827 165">
+  <title>Parallax</title>
+  <g fill="#354ead">
+    <path d="M178 153.5a66 66 0 1 0-22.2 59.6l-17.1-6.3a51 51 0 1 1 22.4-59.3Z"/>
+    <circle cx="165" cy="173.3" r="4.45"/>
+    <circle cx="156.3" cy="194.7" r="4.45"/>
+    <path fill="none" stroke="#354ead" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M97.4 194.1v-52.5h16.1c20 0 20 32 0 32H98"/>
+  </g>
+  <g fill="none" stroke="#354ead" stroke-width="14.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M224.7 235.3v-72.7"/>
+    <ellipse cx="261" cy="162.6" rx="36.3" ry="37" stroke-width="13.5"/>
+    <ellipse cx="367" cy="162.6" rx="36.3" ry="37" stroke-width="13.5"/>
+    <path d="M403.3 162.6v36M441.2 198.6v-72M441.2 152c0-20.5 21-30.4 43.5-26" />
+    <ellipse cx="541.3" cy="162.6" rx="36.3" ry="37" stroke-width="13.5"/>
+    <path d="M577.6 162.6v36M612.5 90v87.5q0 21 18.7 21M658.5 90v87.5q0 21 18.7 21"/>
+    <ellipse cx="734.7" cy="162.6" rx="36.3" ry="37" stroke-width="13.5"/>
+    <path d="M771 162.6v36M801.5 126.6l59.5 72M860.2 126.6l-58.7 72"/>
+  </g>
+</svg>
