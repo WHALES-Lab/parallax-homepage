@@ -76,6 +76,50 @@ const bars=new IntersectionObserver(([entry])=>{
 },{threshold:.25});
 bars.observe(charts);
 
+const apps=document.querySelectorAll('.workspace-map button');
+const paths=document.querySelectorAll('.workspace-map path');
+const promptText=document.querySelector('.workspace-map figcaption span');
+const questions=[
+  promptText.textContent,
+  '“Which interviews mention losing track of a decision?”',
+  '“Which sketch makes the last decision easier to find?”',
+  '“Does the prototype save the note with the action?”',
+  '“Does this paragraph describe what we actually built?”'
+];
+function application(i){
+  apps.forEach((app,j)=>{
+    app.setAttribute('aria-pressed',i===j);
+    paths[j].classList.toggle('active',i===j);
+  });
+  promptText.textContent=questions[i];
+}
+apps.forEach((app,i)=>{
+  app.onclick=()=>application(i);
+  app.onpointerenter=e=>{if(e.pointerType==='mouse')application(i)};
+});
+application(0);
+
+const film=document.querySelector('.film video');
+document.querySelector('.primary').addEventListener('click',event=>{
+  if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+  event.preventDefault();
+  history.pushState(null,'','#video');
+  film.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+  film.play().catch(()=>film.focus({preventScroll:true}));
+});
+const chapters=[...document.querySelectorAll('.film button')];
+chapters.forEach(button=>button.onclick=()=>{
+  film.currentTime=Number(button.dataset.time);
+  film.play().catch(()=>film.focus());
+});
+film.addEventListener('timeupdate',()=>{
+  const current=chapters.findLast(button=>Number(button.dataset.time)<=film.currentTime);
+  chapters.forEach(button=>{
+    if(button===current)button.setAttribute('aria-current','time');
+    else button.removeAttribute('aria-current');
+  });
+});
+
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function activate(tab){
   tabs.forEach(t=>{

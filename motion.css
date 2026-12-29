@@ -5,21 +5,17 @@
   --cyan: #71e4e9;
 }
 .progress {position:absolute;inset:auto 0 -1px;height:2px;transform-origin:left;background:var(--blue)}
-.bar {gap:4%}
+.bar {gap:3.5%}
 nav {gap:clamp(17px,2.5vw,44px)}
-.primary .icon {width:21px;height:21px}
+.primary .icon {width:15px;height:16px}
 .primary:hover .icon {transform:translateX(2px)}
 .intro {animation:rise .64s ease-out both}
 @keyframes rise {from {opacity:0;transform:translateY(12px)}}
 .hero {grid-template-columns:53% 47%}
 .intro,.institutes {padding-left:9%;padding-right:6%}
 .visual {background:#eff3fa}
-.visual .plot {inset:0 0 164px}
 .paper {pointer-events:none}
 .visual figcaption {background:none;bottom:22px}
-.visual.still .plot {translate:0 0 !important}
-.visual.still * {animation-play-state:paused}
-.visual .node-label {box-shadow:0 2px 12px #fff9}
 .shell,.app-window {
   overflow:hidden;border-radius:8px;
   box-shadow:0 18px 42px -16px #101a344d,0 3px 8px #17213b0d;
@@ -31,18 +27,10 @@ nav {gap:clamp(17px,2.5vw,44px)}
   font:500 .76rem/1 var(--mono)
 }
 .lights {position:absolute;left:16px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#ff675f;box-shadow:16px 0 #febc38,32px 0 #37c850}
-.preview {
-  position:absolute;width:min(84%,508px);bottom:80px;left:50%;transform:translateX(-50%);
-  transition:translate .22s;box-shadow:0 12px 32px -8px #1a294942,0 3px 7px #19213914;
-}
-.preview:hover {translate:0 -3px}
-.mini-session {padding:13px 21px 15px;line-height:1.64}
+
 .prompt {color:var(--cyan);font-weight:650}
 .cursor {display:inline-block;width:.58em;height:1.14em;vertical-align:-.2em;background:var(--cyan);margin-left:3px;animation:blink 1.25s step-end infinite}
 @keyframes blink {52% {opacity:0}}
-.still .cursor {animation:none}
-#summary {color:#d3d9e6;opacity:0;transition:opacity .2s;min-height:1.64em}
-#summary.ready {opacity:1}
 
 /* One fixed selection follows the exchange between application and terminal. */
 #loop {border-bottom:1px solid var(--rule);width:min(92%,1200px);margin:auto}
@@ -140,8 +128,6 @@ nav {gap:clamp(17px,2.5vw,44px)}
   .intro,.institutes {padding-left:7%;padding-right:5%}
   .bar {gap:3%}
   nav {gap:18px}
-  .preview {font-size:.84rem;width:89%}
-  .mini-session {padding:12px 16px}
   .sequence {grid-template-columns:41% 1fr;gap:4%}
   .story-terminal {font-size:.85rem}
   .screen {padding:16px;min-height:135px}
@@ -149,7 +135,7 @@ nav {gap:clamp(17px,2.5vw,44px)}
 @media (max-width:960px) {
   .hero {grid-template-columns:48% 52%}
   .intro,.institutes {padding-left:6%;padding-right:4%}
-  nav {gap:14px}
+  nav {gap:12px}
   nav a {font-size:.84rem}
   .sequence {padding:50px 0;display:flex;flex-direction:column;align-items:stretch;gap:20px}
   .steps {position:relative}
@@ -164,7 +150,6 @@ nav {gap:clamp(17px,2.5vw,44px)}
   .steps .text-link {position:absolute;right:0;top:7px;margin:0}
   .scene {width:100%;max-width:540px;margin:auto}
   .example {grid-template-columns:50% minmax(0,1fr)}
-  .preview {font-size:.75rem;width:91%}
   .transcript {padding:16px}
   .commands {gap:0 12px;padding:0 16px 8px}
   .console form {padding-left:16px}
@@ -172,14 +157,11 @@ nav {gap:clamp(17px,2.5vw,44px)}
 }
 @media (max-width:760px) {
   .intro,.institutes {padding-left:0;padding-right:0}
-  .visual .plot {bottom:117px}
   .bar {gap:16px}
-  .preview {bottom:51px;max-width:450px;font-size:.78rem}
-  .mini-session {padding:10px 14px}
   .chrome {height:28px;font-size:.68rem}
   .workspace {top:28px}
   .lights {width:7px;height:7px;box-shadow:13px 0 #febc38,26px 0 #37c850}
-  .visual figcaption {bottom:6px}
+  .visual figcaption {bottom:16px}
   #loop {width:90%}
   .sequence {padding:40px 0 81px;position:relative}
   .steps {position:static}
@@ -208,23 +190,13 @@ nav {gap:clamp(17px,2.5vw,44px)}
   .scene {min-height:322px}
   .transcript {min-height:0}
 }
-@media (min-width:761px) and (max-width:810px) {
-  .mini-session {padding:12px 13px}
-  .preview {font-size:.72rem}
-}
+
 @media (max-width:415px) {
-  .visual .plot {bottom:110px}
-  .preview {font-size:.68rem}
-  .mini-session {padding:10px}
   .steps button {font-size:.89rem}
 }
 @media (max-width:352px) {
-  .preview {font-size:.625rem}
   .story-terminal {font-size:.70rem}
   .scene {min-height:315px}
   .commands button {font-size:.68rem}
   .commands {gap:0 9px;padding:0 12px 6px}
-}
-@media (prefers-reduced-motion:reduce) {
-  .visual .plot {transition:none}
 }

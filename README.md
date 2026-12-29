@@ -8,7 +8,9 @@ under a subpath without a build step, API key, or external font service.
 - `index.html` contains the research summary, study results and visible citation.
 - `page.js` handles navigation, the four-step walkthrough, the reading example,
   and copying BibTeX. Select a step or use arrow keys to move through the loop.
-- `network.js` draws the cover, walkthrough and demo. `assets/harvard.js` contains the
+- `teaser.js` renders the opening particle animation with Three.js. It pauses
+  off screen and uses a static frame if WebGL 2 is unavailable.
+- `network.js` draws the walkthrough and demo. `assets/harvard.js` contains the
   selected nodes, links and full-network neighborhood counts.
 - `terminal.js` handles the in-browser CLI. Use `/help` in either example to
   see its available commands. Up and down recall commands in that tab.
@@ -34,6 +36,14 @@ summaries. These are browser examples, not live Gephi, Zotero or model sessions.
 ## Assets
 
 The Parallax wordmark and icon reproduce the logo from Figure 1 of the paper.
+The video is the complete 1080p web encode of the authors' system demonstration.
+Its chapter positions are in seconds in `index.html`.
+
+Three.js r180 is bundled locally (see `assets/three-license.txt`).
+Application marks come from Google (Docs), Simple Icons (Zotero and Overleaf)
+and the Iconify Logos collection (Figma, Visual Studio Code and GitHub).
+These marks identify the tools in the illustrated scenario; the research
+system integrates with Zotero and Gephi.
 
 Inter and Inter Tight are distributed under the SIL Open Font License.
 The inline icons come from Lucide. Their notices are included in `assets/`.
