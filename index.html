@@ -14,7 +14,7 @@
   <meta name="citation_doi" content="10.1145/3856830.3875688">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.33706">
   <link rel="icon" type="image/svg+xml" href="assets/parallax-icon.svg">
-  <link rel="stylesheet" href="style.css?v=8c50010a65e1">
+  <link rel="stylesheet" href="style.css?v=108a58517a5f">
   <link rel="stylesheet" href="motion.css?v=346f5f05b65b">
   <script defer src="assets/three.min.js?v=bad83b4721fa"></script>
   <script defer src="teaser.js?v=7aac98dbe0b9"></script>
@@ -22,6 +22,7 @@
   <script defer src="terminal.js?v=2f2207369d01"></script>
   <script defer src="network.js?v=dd7189f54b9a"></script>
   <script defer src="page.js?v=0f9d9060271f"></script>
+  <script defer src="footer.js?v=b686db6402cf"></script>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to overview</a>
@@ -283,10 +284,51 @@
       </form>
     </div>
   </template>
-  <footer>
-    <div class="footer-links">
-      <a href="#home" class="brand"><img src="assets/parallax.svg" width="165" height="33" alt="Parallax"></a><span>CHI 2027</span><a href="https://arxiv.org/abs/2612.33706">arXiv <svg class="icon " aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+  <footer class="whales">
+    <div class="lab-grid">
+      <div class="lab-info">
+        <a href="https://wangyifang.top/whalesLab#top"><img src="assets/whales.svg" width="250" height="40" alt="WHALES Lab"></a>
+        <p class="lab-name"><b>W</b>here <b>H</b>uman and <b>A</b>I co<b>L</b>laborate for <b>E</b>xploring&nbsp;<b>S</b>cience&nbsp;·&nbsp;<b>S</b>ociety</p>
+        <p class="lab-address">Department of Computer Science<br>Florida State University · Tallahassee, FL&nbsp;32306</p>
+        <div class="lab-social">
+          <a href="mailto:yifang.wang@fsu.edu" id="lab-email" title="Copy email address" aria-label="Copy email address"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="M4 7l8 6 8-6"></path></svg></a>
+          <a href="https://scholar.google.com/citations?user=3qWVVUwAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5z"></path><path d="M6 11.5V16c2 2 10 2 12 0v-4.5"></path></svg></a>
+          <a href="https://www.linkedin.com/in/yifanginhz/" target="_blank" rel="noreferrer" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"></path></svg></a>
+          <a href="https://x.com/yifanginhz" target="_blank" rel="noreferrer" title="X / Twitter" aria-label="X / Twitter"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"></path></svg></a>
+          <a href="https://bsky.app/profile/yifangwang.bsky.social" target="_blank" rel="noreferrer" title="Bluesky" aria-label="Bluesky"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.2C10.6 8.4 6.9 4.5 4.8 4.5c-1 0-1.3.9-1.3 1.8 0 .9.5 4.6 1 5.3.9 1.3 2.8 1.6 4.7 1.2-2.7.5-4.8 1.8-2.6 4.4 2.6 2.9 4.5-.6 5.4-3 .9 2.4 2.8 5.9 5.4 3 2.2-2.6.1-3.9-2.6-4.4 1.9.4 3.8.1 4.7-1.2.5-.7 1-4.4 1-5.3 0-.9-.3-1.8-1.3-1.8-2.1 0-5.8 3.9-7.2 6.7z"></path></svg></a>
+          <span role="status"></span>
+        </div>
+      </div>
+      <div class="lab-links" role="navigation" aria-labelledby="links-lab">
+        <h2 id="links-lab">Lab</h2>
+        <ul>
+          <li><a href="https://wangyifang.top/whalesLab#about">About</a></li>
+          <li><a href="https://wangyifang.top/whalesLab#publications">Publications</a></li>
+          <li><a href="https://wangyifang.top/whalesLab#people">People</a></li>
+          <li><a href="https://wangyifang.top/recruitingPage">Join us</a></li>
+        </ul>
+      </div>
+      <div class="lab-links" role="navigation" aria-labelledby="links-research">
+        <h2 id="links-research">Research</h2>
+        <ul>
+          <li><a href="https://llm-native-figure.com/" target="_blank" rel="noreferrer">LLM-Native Figures</a></li>
+          <li><a href="https://sciscigpt.com/" target="_blank" rel="noreferrer">SciSciGPT</a></li>
+          <li><a href="https://kellogg-cssi.github.io/InnovationInsights/" target="_blank" rel="noreferrer">InnovationInsights</a></li>
+          <li><a href="https://wangyifang.top/dataArtPage">Data-driven art</a></li>
+        </ul>
+      </div>
+      <div class="lab-links" role="navigation" aria-labelledby="links-contact">
+        <h2 id="links-contact">Contact</h2>
+        <ul>
+          <li><a href="mailto:yifang.wang@fsu.edu">yifang.wang@fsu.edu</a></li>
+          <li><a href="https://wangyifang.top/">Yifang Wang&nbsp;↗</a></li>
+          <li><a href="https://forms.gle/mFEhhzz1g8dG4MnNA" target="_blank" rel="noreferrer">Application form&nbsp;↗</a></li>
+          <li><a href="https://www.cs.fsu.edu/" target="_blank" rel="noreferrer">FSU Computer Science&nbsp;↗</a></li>
+        </ul>
+      </div>
+      <p class="lab-credit"><span lang="zh-CN">以一灯传诸灯 终至万灯皆明</span><span>© 2017–2026 Yifang Wang</span></p>
     </div>
+    <canvas class="lab-wave" aria-hidden="true"></canvas>
   </footer>
 </body>
 </html>

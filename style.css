@@ -26,7 +26,7 @@ a:focus-visible, button:focus-visible {outline:3px solid var(--blue);outline-off
 .skip {position:fixed;top:-100px;left:10px;z-index:99;padding:10px;background:#fff}
 .skip:focus {top:10px}
 header {height:var(--bar);position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2e3e8}
-.bar,nav,.brand,.actions,.pill,.visual figcaption,.round,.institutes,.footer-links,.chooser,.bib-header,.bib-header div,#copy,.download,.row {display:flex;align-items:center}
+.bar,nav,.brand,.actions,.pill,.visual figcaption,.round,.institutes,.chooser,.bib-header,.bib-header div,#copy,.download,.row {display:flex;align-items:center}
 .bar {height:100%;padding:0 var(--pad);max-width:1860px;margin:auto;gap:6%}
 .brand {flex:none;font-size:1.82rem}
 .brand img {display:block;width:5.65em;height:auto}
@@ -76,7 +76,7 @@ canvas {position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 .visual figcaption {gap:12px;position:absolute;left:7.15%;bottom:33px;font-size:.91rem;font-weight:480;background:rgba(255,255,255,.93)}
 .round {width:35px;height:35px;flex:none;background:#fff}
 #motion .icon {width:14px}
-.unit,footer {width:min(92%,1200px);margin:auto}
+.unit {width:min(92%,1200px);margin:auto}
 .unit {border-bottom:1px solid var(--rule);display:grid;grid-template-columns:22% 1fr;padding:63px 0;align-items:start}
 h2 {font-size:2.68rem;line-height:1.08;font-weight:690}
 .prose {min-width:0;font-size:1.275rem;line-height:1.58;text-wrap:pretty}
@@ -84,7 +84,7 @@ h2 {font-size:2.68rem;line-height:1.08;font-weight:690}
 .prose strong {font-weight:590}
 .prose em {font-style:italic}
 .text-link {display:inline-block;border-bottom:1px solid currentColor;line-height:1.34}
-.text-link:hover,footer a:hover,.download:hover,#copy:hover {color:var(--blue)}
+.text-link:hover,.download:hover,#copy:hover {color:var(--blue)}
 sup {line-height:1;font-size:.7em}
 .wide {grid-column:1/-1;margin-top:52px;min-width:0}
 .discovery {display:grid;grid-template-columns:45% 1fr;align-items:center;gap:7%;margin:42px 0}
@@ -130,8 +130,6 @@ sup {line-height:1;font-size:.7em}
 #copy {border:1px solid #aaaeb7;border-radius:25px;gap:7px;font-size:.92rem;min-width:100px}
 .download {width:34px}
 pre {text-wrap:wrap;white-space:pre-wrap;overflow-wrap:anywhere;font: .96rem/1.68 ui-monospace,Menlo,Consolas,monospace;background:#f7f8fa;padding:23px 26px;border-radius:6px}
-.footer-links {gap:24px;font-size:.92rem;color:#53555e;padding:38px 0 58px}
-footer .brand {font-size:1.23rem;color:var(--ink);margin-right:auto}
 @media (min-width:1600px) {
   h1 {font-size:7.8rem}
   .subtitle {font-size:2.5rem;max-width:660px}
@@ -207,7 +205,7 @@ footer .brand {font-size:1.23rem;color:var(--ink);margin-right:auto}
   .visual figcaption {left:5%;bottom:6px;font-size:.78rem;gap:9px}
   #motion {width:31px;height:31px}
   .institutes {order:1;align-self:center;width:90%;max-width:510px;padding:28px 0 30px}
-  .unit,footer {width:90%}
+  .unit {width:90%}
   .unit {padding:40px 0;gap:18px}
   h2 {font-size:2rem}
   .prose {font-size:1.045rem;line-height:1.56}
@@ -215,7 +213,6 @@ footer .brand {font-size:1.23rem;color:var(--ink);margin-right:auto}
   .charts figure:first-child,.charts figure+figure {border:0;padding:0}
   .charts figcaption {font-size:1.01rem;margin-bottom:9px}
   pre {padding:14px;font-size:.79rem}
-  .footer-links {gap:15px;padding:28px 0 36px}
 }
 
 @media (max-width:490px) {
@@ -242,6 +239,52 @@ footer .brand {font-size:1.23rem;color:var(--ink);margin-right:auto}
   .pill:not(.preprint) {font-size:.77rem;padding:0 10px}
   .brand {font-size:1.33rem}
 }
+/* WHALES Lab footer */
+#citation {border-bottom:0}
+.whales {
+  position:relative;isolation:isolate;border-top:1px solid #e9e5db;
+  background:#f6f4ee;color:#1e295d;
+  font:400 1rem/1.65 "Proxima Nova","Helvetica Neue",Arial,sans-serif;
+}
+.lab-grid {
+  display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 40px;
+  width:min(90%,clamp(840px,62.5% + 191px,1092px));padding:52px 0 110px;margin:auto
+}
+.lab-info>a,.lab-info img {display:block;width:195px}
+.lab-name {margin-top:18px}
+.lab-name b {color:#2e3f8f}
+.lab-address {margin-top:6px;color:#677089;font-size:.90625rem;line-height:1.55}
+.lab-social {position:relative;display:flex;gap:8px;margin-top:20px;color:#3a4878}
+.lab-social a {
+  display:grid;place-items:center;width:34px;height:34px;border-radius:8px;
+  background:#ffffffb3;border:1px solid #ddd8cc;transition:transform .2s,background .2s
+}
+.lab-social a:hover {transform:translateY(-2px);background:white;border-color:currentColor}
+.lab-social [role=status]:not(:empty) {position:absolute;bottom:42px;left:0;background:#1e295d;color:white;padding:4px 10px;border-radius:5px;font-size:.83rem}
+.lab-links h2 {font:400 .72rem/1.65 "IBM Plex Mono",var(--mono);text-transform:uppercase;color:#677089;margin:6px 0 16px}
+.lab-links ul {list-style:none;display:grid;gap:8px;line-height:28px;padding:0}
+.lab-links a {font-size:.96875rem}
+.lab-links a:hover {text-decoration:underline;text-underline-offset:4px;color:#2e3f8f}
+.lab-credit {grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;margin-top:8px;color:#535f7e;font-size:.8125rem}
+.lab-credit span {text-shadow:0 0 3px #f6f4ee,0 0 6px #f6f4ee}
+.lab-wave {top:auto;bottom:0;z-index:-1;pointer-events:none;height:clamp(170px,19vw,260px)}
+@media (max-width:1100px) {
+  .lab-grid {column-gap:32px}
+}
+@media (max-width:940px) {
+  .lab-grid {grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:84px}
+  .lab-info {grid-column:1/-1}
+}
+@media (max-width:650px) {
+  .lab-grid {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;padding-block:44px 94px;width:86%}
+  .lab-links:last-of-type {grid-column:1/-1}
+  .lab-social a {width:40px;height:40px}
+  .lab-credit {flex-direction:column}
+}
+@media (max-width:360px) {
+  .lab-links a {font-size:.875rem}
+}
+
 /* The selected application state and the answer share a single work surface. */
 #demo {grid-template-columns:1fr auto;align-items:center;gap:26px}
 [role=tablist] {display:flex;gap:4px;padding:4px;background:#f0f2f6;border-radius:8px}

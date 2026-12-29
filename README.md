@@ -43,6 +43,9 @@ summaries. These are browser examples, not live Gephi, Zotero or model sessions.
 ## Assets
 
 The Parallax wordmark and icon reproduce the logo from Figure 1 of the paper.
+The footer uses the WHALES Lab wordmark, links, and social icons from
+[Yifang Wang's homepage](https://wangyifang.top/). `footer.js` draws the
+responsive halftone wave and handles copying the contact address.
 The video is the complete 1080p web encode of the authors' system demonstration.
 Its chapter positions are in seconds in `index.html`.
 
