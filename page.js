@@ -18,40 +18,57 @@ const sections=links.map(link=>document.querySelector(link.hash));
 const progress=document.querySelector('.progress');
 const loop=document.getElementById('loop');
 const pinned=loop.querySelector('.sequence');
-const steps=[...loop.querySelectorAll('.steps button')];
-const screens=[...loop.querySelectorAll('.screen>div')];
-function showStep(i){
-  if(+loop.dataset.step===i) return;
-  loop.dataset.step=i;
-  steps.forEach((button,index)=>{
-    if(i===index) button.setAttribute('aria-current','step');
-    else button.removeAttribute('aria-current');
-    screens[index].hidden=i!==index;
-  });
-}
 const header=document.querySelector('header');
-steps.forEach((button,i)=>{
-  button.addEventListener('click',()=>{
-    const distance=loop.clientHeight-pinned.offsetHeight;
-    if(distance>1) {
-      const start=window.scrollY+loop.getBoundingClientRect().top-header.offsetHeight;
-      window.scrollTo({top:start+distance*i/(steps.length-1),behavior:'instant'});
-    }
-    showStep(i);
+const cases=[...loop.querySelectorAll('.cases button')];
+const windows=[...loop.querySelectorAll('.app-window')];
+const steps=[...loop.querySelectorAll('ol button')];
+const screens=[...loop.querySelectorAll('.screen>div')];
+const descriptions=steps.map(button=>button.parentElement.querySelectorAll('p'));
+loop.style.setProperty('--frames',screens.length);
+let frame=-1;
+
+// One continuous scroll track: finish Gephi before starting Zotero.
+function showFrame(index){
+  if(index===frame) return;
+  frame=index;
+  const chapter=Math.floor(frame/steps.length);
+  const step=frame%steps.length;
+  loop.dataset.step=step;
+  cases.forEach((button,i)=>{
+    button.setAttribute('aria-pressed',i===chapter);
+    windows[i].hidden=i!==chapter;
+    descriptions.forEach(pair=>pair[i].hidden=i!==chapter);
   });
-  button.addEventListener('keydown',e=>{
+  steps.forEach((button,i)=>{
+    if(i===step) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+  screens.forEach((screen,i)=>screen.hidden=i!==frame);
+}
+function stride(){
+  return (loop.clientHeight-pinned.offsetHeight)/screens.length;
+}
+function jumpTo(index){
+  const start=window.scrollY+loop.getBoundingClientRect().top-header.offsetHeight;
+  window.scrollTo({top:start+stride()*(index+.5),behavior:'instant'});
+  showFrame(index);
+}
+cases.forEach((button,i)=>button.onclick=()=>jumpTo(i*steps.length));
+steps.forEach((button,i)=>{
+  button.onclick=()=>jumpTo(frame-frame%steps.length+i);
+  button.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))return;
     e.preventDefault();
-    const next=steps[i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)];
-    if(next){next.focus({preventScroll:true});next.click()}
-  });
+    const next=frame-frame%steps.length+i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1);
+    if(!screens[next])return;
+    jumpTo(next);
+    steps[next%steps.length].focus({preventScroll:true});
+  };
 });
 function showLocation(){
-  const distance=loop.clientHeight-pinned.offsetHeight;
-  if(distance>1){
-    const position=(header.offsetHeight-loop.getBoundingClientRect().top)/distance;
-    showStep(Math.round(Math.max(0,Math.min(1,position))*(steps.length-1)));
-  }
+  const distance=header.offsetHeight-loop.getBoundingClientRect().top;
+  const index=Math.floor(distance/stride());
+  showFrame(Math.max(0,Math.min(screens.length-1,index)));
   const fraction=window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
   progress.style.transform='scaleX('+Math.max(0,Math.min(1,fraction))+')';
   const atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4;
@@ -68,6 +85,14 @@ function showLocation(){
 window.addEventListener('scroll',showLocation,{passive:true});
 window.addEventListener('resize',showLocation);
 showLocation();
+// Preserve links shared before the separate demo was folded into the loop.
+function redirectDemo(){
+  if(location.hash!=='#demo')return;
+  history.replaceState(null,'','#loop');
+  loop.scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',redirectDemo);
+redirectDemo();
 const charts=document.querySelector('.charts');
 const bars=new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)return;
@@ -134,51 +159,6 @@ film.addEventListener('timeupdate',()=>{
     else button.removeAttribute('aria-current');
   });
 });
-
-const tabs=[...document.querySelectorAll('[role=tab]')];
-function activate(tab){
-  tabs.forEach(t=>{
-    const active=t===tab;
-    t.setAttribute('aria-selected',active);
-    t.tabIndex=active?0:-1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden=!active;
-  });
-}
-tabs.forEach((t,i)=>{
-  t.onclick=()=>activate(t);
-  t.onkeydown=e=>{
-    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-    e.preventDefault();
-    const dest=tabs[e.key==='Home'?0:e.key==='End'?1:1-i];
-    activate(dest);dest.focus();
-  };
-});
-
-const examples=[
-  ['Explain the baseline','Guo and colleagues kept the model constant and varied how the agent learned about a selection. In the baseline, researchers had to describe it themselves.','7.1.2','11'],
-  ['Report a preference','All eight literature researchers gave the Parallax draft a higher overall quality rating than the baseline draft. Their ratings tell us which output they preferred, not whether every citation was accurate.','7.3.1','13'],
-  ['Describe a workflow','A researcher selected a cluster in Gephi. Parallax passed the selected nodes to the agent, so it could plot the number of nodes in each group without asking for a list of IDs.','7.3.2','13']
-];
-const passages=[...document.querySelectorAll('.passages button')];
-const readingCLI=createTerminal('literature','/literature-context','/literature-synthesis');
-let passage=0;
-function highlight(i){
-  passage=(i+passages.length)%passages.length;
-  passages.forEach((button,k)=>button.setAttribute('aria-pressed',passage===k));
-  const [use,draft,sec,page]=examples[passage];
-  document.getElementById('selected-passage').textContent='Highlight '+(passage+1)+' of '+passages.length+' · §'+sec+' · p. '+page;
-  document.getElementById('use').textContent=use;
-  document.getElementById('draft').textContent=draft;
-  const source=document.getElementById('source');
-  source.href='https://arxiv.org/pdf/2612.33706#page='+page;
-  source.textContent='Guo et al. (2027), §'+sec;
-  readingCLI('Zotero / Parallax\nGuo et al. (2027), §'+sec+' · p. '+page+
-    '\n\nHighlight\n'+passages[passage].querySelector('mark').textContent);
-}
-passages.forEach((b,i)=>b.onclick=()=>highlight(i));
-document.querySelector('#literature .prev').onclick=()=>highlight(passage-1);
-document.querySelector('#literature .next').onclick=()=>highlight(passage+1);
-highlight(0);
 
 // A file: URL may navigate instead of honoring a download from another file.
 const bib=document.getElementById('bib').textContent;

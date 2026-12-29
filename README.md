@@ -6,17 +6,15 @@ Open `index.html` directly, or serve the directory as a static site. It works
 under a subpath without a build step, API key, or external font service.
 
 - `index.html` contains the research summary, study results and visible citation.
-- `page.js` handles navigation, the four-step walkthrough, the reading example,
-  video chapters and copying BibTeX. The interactive examples precede the video.
+- `page.js` steps through Gephi and then Zotero in one scroll sequence.
+  Case buttons jump to the start of each workflow. Step buttons and arrow
+  keys use the same timeline. It also handles navigation, video chapters
+  and copying BibTeX.
 - `teaser.js` renders the opening particle animation with Three.js. It pauses
   off screen and uses a static frame if WebGL 2 is unavailable.
-- `network.js` draws the walkthrough and demo. `assets/harvard.js` contains the
-  selected nodes, links and full-network neighborhood counts.
-- `terminal.js` handles the in-browser CLI. The question buttons work without
-  typing. Selecting a second node enables **Compare** (`/compare`), which
-  compares the last two distinct selections by full-network neighbor count.
-  Use `/help` to list local commands. Up and down recall commands in that tab.
-  The demo never executes shell commands or sends prompts to a server.
+- `network.js` draws the graph and its selected neighborhood directly in the
+  walkthrough. `assets/harvard.js` contains the selected nodes, links and
+  full-network neighborhood counts.
 - `style.css` and `motion.css` contain the layouts and reduced-motion behavior.
 - Keep `parallax.bib` and the BibTeX block in `index.html` in sync.
 - GitHub Pages publishes the root of `main`. Keep assets relative to the
@@ -35,8 +33,9 @@ Classification groups. The graph has 4,397 nodes and 23,883 input edges.
 The illustration samples 1,722 nodes and a subset of links to keep the page
 light. Community layout and colors are specific to the page. Counts use
 distinct neighbors in the full, undirected graph, excluding self-links.
-The reading example pairs excerpts from the authors' paper with editorial
-summaries. These are browser examples, not live Gephi, Zotero or model sessions.
+The reading example pairs a passage from Section 7.3.1 of the authors' paper
+with an illustrative annotation and review sentence. Both examples run
+locally in the browser, not in live Gephi, Zotero or model sessions.
 
 [Paper](https://arxiv.org/abs/2612.33706) · [DOI](https://doi.org/10.1145/3856830.3875688)
 
