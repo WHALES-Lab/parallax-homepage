@@ -20,6 +20,11 @@ under a subpath without a build step, API key, or external font service.
 - GitHub Pages publishes the root of `main`. Keep assets relative to the
   project path and retain `.nojekyll` for plain static hosting.
 
+Before committing stylesheet or script changes, run `node scripts/version-assets.mjs`
+and commit the updated `index.html` alongside the changes. The versioned URLs
+keep returning visitors from loading old scripts or styles with new markup.
+Use `node scripts/version-assets.mjs --check` to verify without writing.
+
 ## Data
 
 The network comes from the Harvard science–technology overview distributed

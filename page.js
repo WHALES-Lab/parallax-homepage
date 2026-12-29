@@ -108,8 +108,16 @@ document.querySelector('.primary').addEventListener('click',event=>{
   film.play().catch(()=>film.focus({preventScroll:true}));
 });
 const chapters=[...document.querySelectorAll('.film button')];
+let pendingChapter=null;
+function seekChapter(){
+  if(pendingChapter===null || film.readyState===HTMLMediaElement.HAVE_NOTHING)return;
+  film.currentTime=pendingChapter;
+  pendingChapter=null;
+}
+film.addEventListener('loadedmetadata',seekChapter);
 chapters.forEach(button=>button.onclick=()=>{
-  film.currentTime=Number(button.dataset.time);
+  pendingChapter=Number(button.dataset.time);
+  seekChapter();
   film.play().catch(()=>film.focus());
 });
 film.addEventListener('timeupdate',()=>{
