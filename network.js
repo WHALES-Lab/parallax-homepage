@@ -6,7 +6,7 @@
     ({x,y,c,label,topics,groups,count,topic,field,i,degree:topics+groups}));
   const index = label => nodes.findIndex(n => n.label.startsWith(label));
   const tour = ['CRISPR and', 'Nanowire Synthesis', 'Advanced Fluorescence', 'Pluripotent Stem', 'Microfluidic and', "Alzheimer's disease"].map(index);
-  let selected = tour[0];
+  let selected = tour[0], previous;
   const updateCLI = createTerminal('network','/gephi-context','/gephi-analyze');
   const story = nodes[tour[0]];
   const counts = n => n.topics+' topic'+(n.topics===1?'':'s')+' · '+n.groups+' patent group'+(n.groups===1?'':'s');
@@ -16,6 +16,24 @@
     const [base,overlay] = element.querySelectorAll('canvas');
     const ctx = base.getContext('2d'), ink = overlay.getContext('2d');
     let w=0, h=0, points=[], lines=[], hover=-1, size;
+    // Anchor the keyboard-accessible examples to the same coordinates as the canvas.
+    const labels=[
+      ['CRISPR','upper-left'],['Nanowires','above'],['Fluorescence','left'],
+      ['Stem cells','lower-left'],['Microfluidics','lower-right'],["Alzheimer’s",'below']
+    ];
+    const pins=tour.map((id,i)=>{
+      const node=nodes[id];
+      const button=document.createElement('button');
+      button.className='pin';
+      button.textContent=labels[i][0];
+      button.dataset.side=labels[i][1];
+      button.title=node.label;
+      button.setAttribute('aria-label',node.label);
+      button.style.setProperty('--community',colors[node.c]);
+      button.onclick=()=>select(id);
+      element.append(button);
+      return button;
+    });
 
     function resize() {
       w=element.clientWidth; h=element.clientHeight;
@@ -33,6 +51,11 @@
         const y=(n.y*sy+33)*h/1000;
         const r=(1+Math.pow(n.degree,.91)*.045+Math.sin(n.i*137)*.44)*size;
         return {...n,x,y,r};
+      });
+      pins.forEach((pin,i)=>{
+        const p=points[tour[i]];
+        pin.style.left=p.x+'px';
+        pin.style.top=p.y+'px';
       });
       lines = harvard.edges.map(([i,j],k)=>{
         const a=points[i], b=points[j], dx=b.x-a.x, dy=b.y-a.y;
@@ -105,7 +128,8 @@
         }
         ink.globalAlpha=1;
       }
-      const r=Math.max(7,n.r+1);
+      const r=Math.max(8,n.r+2);
+      dot(ink,n.x,n.y,r+6,colors[n.c]+'3a');
       dot(ink,n.x,n.y,r+1,'#101116');
       dot(ink,n.x,n.y,r,'white');
       dot(ink,n.x,n.y,r*.61,colors[n.c]);
@@ -148,24 +172,49 @@
       }
     });
     new ResizeObserver(resize).observe(element);
-    return {resize,mark};
+    return ()=>{
+      pins.forEach((pin,i)=>pin.setAttribute('aria-pressed',tour[i]===selected));
+      mark();
+    };
   }
-  const demo=createPlot(document.querySelector('#example-graph'));
+  const showSelection=createPlot(document.querySelector('#example-graph'));
+  const displayName=n=>n.topic ? n.label : 'CPC '+n.label;
+  function compare(current,last) {
+    const diff=current.degree-last.degree;
+    const label=diff===0?'Same number of neighbors':
+      Math.abs(diff)+(diff>0?' more':' fewer')+' neighbor'+(Math.abs(diff)===1?'':'s');
+    document.querySelector('.comparison h4').textContent=label;
+    const scale=Math.max(1,current.degree,last.degree);
+    document.querySelectorAll('.comparison div').forEach((row,i)=>{
+      const node=i===0?current:last;
+      row.querySelector('span').textContent=displayName(node);
+      row.querySelector('b').textContent=node.degree;
+      row.style.setProperty('--length',node.degree/scale);
+    });
+  }
   function select(id) {
     if(!nodes[id]) return;
+    if(selected!==id) previous=nodes[selected];
     selected=id;
-    demo.mark();
+    showSelection();
     const n=nodes[id];
     const set=(id,value)=>document.getElementById(id).textContent=value;
-    set('node-name',n.topic ? n.label : 'CPC '+n.label);
+    const name=displayName(n);
+    set('selected-node',name);
+    document.getElementById('selected-node').style.setProperty('--community',colors[n.c]);
+    set('node-name',name);
     const noun=n.topic?'paper':'patent';
-    set('node-details',n.count.toLocaleString('en-US')+' '+noun+(n.count===1?'':'s')+
-        ' in the Harvard dataset '+(n.count===1?'falls':'fall')+' under this '+
-        (n.topic ? 'research topic.' : 'patent classification group.'));
-    set('node-total',n.degree===1 ? 'It has one distinct neighbor.' : 'It has '+n.degree+' distinct neighbors.');
+    const documents=n.count.toLocaleString('en-US')+' '+noun+(n.count===1?'':'s');
+    const field=n.topic?n.field:'CPC section '+n.field;
+    set('node-details',field+' · '+documents);
+    set('node-total',n.degree+' distinct neighbor'+(n.degree===1?'':'s'));
+    const distribution=document.querySelector('.distribution');
+    distribution.hidden=!n.degree;
+    distribution.style.setProperty('--topics',(n.topics/(n.degree||1)*100)+'%');
     set('topic-count',n.topics);set('group-count',n.groups);
+    if(previous)compare(n,previous);
     updateCLI('Harvard / Gephi\n4,397 nodes · 23,883 edges\n\nSelected '+(n.topic?'research topic':'patent classification group')+
-      '\n'+n.label+'\n'+(n.topic?n.field:'CPC section '+n.field)+' · '+n.count.toLocaleString('en-US')+' '+noun+(n.count===1?'':'s'));
+      '\n'+n.label+'\n'+field+' · '+documents,Boolean(previous));
   }
   const cycle = step => {
     const i=tour.indexOf(selected);

@@ -7,13 +7,15 @@ under a subpath without a build step, API key, or external font service.
 
 - `index.html` contains the research summary, study results and visible citation.
 - `page.js` handles navigation, the four-step walkthrough, the reading example,
-  and copying BibTeX. Select a step or use arrow keys to move through the loop.
+  video chapters and copying BibTeX. The interactive examples precede the video.
 - `teaser.js` renders the opening particle animation with Three.js. It pauses
   off screen and uses a static frame if WebGL 2 is unavailable.
 - `network.js` draws the walkthrough and demo. `assets/harvard.js` contains the
   selected nodes, links and full-network neighborhood counts.
-- `terminal.js` handles the in-browser CLI. Use `/help` in either example to
-  see its available commands. Up and down recall commands in that tab.
+- `terminal.js` handles the in-browser CLI. The question buttons work without
+  typing. Selecting a second node enables **Compare** (`/compare`), which
+  compares the last two distinct selections by full-network neighbor count.
+  Use `/help` to list local commands. Up and down recall commands in that tab.
   The demo never executes shell commands or sends prompts to a server.
 - `style.css` and `motion.css` contain the layouts and reduced-motion behavior.
 - Keep `parallax.bib` and the BibTeX block in `index.html` in sync.

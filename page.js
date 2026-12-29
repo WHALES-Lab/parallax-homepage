@@ -104,10 +104,10 @@ document.querySelector('.primary').addEventListener('click',event=>{
   if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
   event.preventDefault();
   history.pushState(null,'','#video');
-  film.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+  film.scrollIntoView({block:'center',behavior:'instant'});
   film.play().catch(()=>film.focus({preventScroll:true}));
 });
-const chapters=[...document.querySelectorAll('.film button')];
+const chapters=[...document.querySelectorAll('.film [data-time]')];
 let pendingChapter=null;
 function seekChapter(){
   if(pendingChapter===null || film.readyState===HTMLMediaElement.HAVE_NOTHING)return;
@@ -116,14 +116,21 @@ function seekChapter(){
 }
 film.addEventListener('loadedmetadata',seekChapter);
 chapters.forEach(button=>button.onclick=()=>{
+  const box=film.getBoundingClientRect();
+  if(box.top<header.offsetHeight || box.bottom>innerHeight)film.scrollIntoView({block:'center',behavior:'instant'});
   pendingChapter=Number(button.dataset.time);
   seekChapter();
   film.play().catch(()=>film.focus());
 });
 film.addEventListener('timeupdate',()=>{
   const current=chapters.findLast(button=>Number(button.dataset.time)<=film.currentTime);
+  const end=Number(chapters[chapters.indexOf(current)+1]?.dataset.time) || film.duration;
   chapters.forEach(button=>{
-    if(button===current)button.setAttribute('aria-current','time');
+    if(button===current){
+      button.setAttribute('aria-current','time');
+      const start=Number(button.dataset.time);
+      button.style.setProperty('--played',(film.currentTime-start)/(end-start));
+    }
     else button.removeAttribute('aria-current');
   });
 });
@@ -159,6 +166,7 @@ function highlight(i){
   passage=(i+passages.length)%passages.length;
   passages.forEach((button,k)=>button.setAttribute('aria-pressed',passage===k));
   const [use,draft,sec,page]=examples[passage];
+  document.getElementById('selected-passage').textContent='Highlight '+(passage+1)+' of '+passages.length+' · §'+sec+' · p. '+page;
   document.getElementById('use').textContent=use;
   document.getElementById('draft').textContent=draft;
   const source=document.getElementById('source');
